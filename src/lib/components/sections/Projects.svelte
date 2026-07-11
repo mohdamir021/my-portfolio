@@ -2,6 +2,7 @@
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
 	import SectionLabel from '$lib/components/ui/SectionLabel.svelte';
+	import SectionFX from '$lib/components/ui/SectionFX.svelte';
 	import ProjectCard from '$lib/components/ui/ProjectCard.svelte';
 
 	let data = $derived($page.data.projects);
@@ -21,6 +22,7 @@
 </script>
 
 <section id="projects" class="projects" bind:this={sectionEl}>
+	<SectionFX pattern="crosshatch" />
 	<div class="container">
 		<SectionLabel index="03" label="Projects" />
 
@@ -44,6 +46,8 @@
 	}
 
 	.container {
+		position: relative;
+		z-index: 1;
 		max-width: 900px;
 		margin: 0 auto;
 	}

@@ -2,6 +2,7 @@
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
 	import SectionLabel from '$lib/components/ui/SectionLabel.svelte';
+	import SectionFX from '$lib/components/ui/SectionFX.svelte';
 	import TerminalBlock from '$lib/components/ui/TerminalBlock.svelte';
 	import { FileText } from 'lucide-svelte';
 
@@ -22,6 +23,7 @@
 </script>
 
 <section id="about" class="about" bind:this={sectionEl}>
+	<SectionFX pattern="dots" />
 	<div class="container" class:visible>
 		<SectionLabel index="01" label="About" />
 
@@ -71,6 +73,8 @@
 	}
 
 	.container {
+		position: relative;
+		z-index: 1;
 		max-width: 900px;
 		margin: 0 auto;
 		opacity: 0;

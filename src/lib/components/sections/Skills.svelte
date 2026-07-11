@@ -2,6 +2,7 @@
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
 	import SectionLabel from '$lib/components/ui/SectionLabel.svelte';
+	import SectionFX from '$lib/components/ui/SectionFX.svelte';
 	import SkillCard from '$lib/components/ui/SkillCard.svelte';
 
 	let data = $derived($page.data.skills);
@@ -21,6 +22,7 @@
 </script>
 
 <section id="skills" class="skills" bind:this={sectionEl}>
+	<SectionFX pattern="diagonal" />
 	<div class="container">
 		<SectionLabel index="02" label="Skills" />
 
@@ -44,6 +46,8 @@
 	}
 
 	.container {
+		position: relative;
+		z-index: 1;
 		max-width: 900px;
 		margin: 0 auto;
 	}
