@@ -7,10 +7,11 @@
     "build": "vite build",
     "preview": "vite preview --host --port 3000",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "deploy:s3": "pnpm build && bash scripts/deploy-s3.sh"
   },
   "devDependencies": {
-    "@sveltejs/adapter-netlify": "^6.0.4",
+    "@sveltejs/adapter-static": "^3.0.10",
     "@sveltejs/kit": "^2.0.0",
     "@sveltejs/vite-plugin-svelte": "^5.0.0",
     "@tailwindcss/vite": "^4.0.0",
