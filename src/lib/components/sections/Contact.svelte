@@ -2,7 +2,7 @@
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
 	import SectionLabel from '$lib/components/ui/SectionLabel.svelte';
-	import SectionFX from '$lib/components/ui/SectionFX.svelte';
+	import GridFX from '$lib/components/ui/GridFX.svelte';
 	import { Github, Linkedin, Send, Mail } from 'lucide-svelte';
 
 	let data = $derived($page.data.contact);
@@ -33,7 +33,7 @@
 </script>
 
 <section id="contact" class="contact" bind:this={sectionEl}>
-	<SectionFX pattern="waves" />
+	<GridFX />
 	<div class="container" class:visible>
 		<SectionLabel index="04" label="Contact" />
 
