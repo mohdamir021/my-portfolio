@@ -22,7 +22,7 @@
 </script>
 
 <section id="projects" class="projects" bind:this={sectionEl}>
-	<SectionFX pattern="crosshatch" />
+	<SectionFX pattern="circuit" />
 	<div class="container">
 		<SectionLabel index="03" label="Projects" />
 

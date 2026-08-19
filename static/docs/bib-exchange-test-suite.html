@@ -1,0 +1,1653 @@
+<title>Bib Exchange Test Suite</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-2: #edeae2;
+    --border: #dfdacf;
+    --text: #201e19;
+    --text-muted: #6c6759;
+    --text-faint: #948e7c;
+    --accent: #c9481c;
+    --accent-ink: #ffffff;
+    --accent-soft: #fbe6da;
+    --accent-soft-border: #efc7ab;
+    --live-fg: #1c7a43;
+    --live-bg: #e2f3e6;
+    --live-border: #b9e0c4;
+    --blocked-fg: #a6650a;
+    --blocked-bg: #fbeed4;
+    --blocked-border: #edd39c;
+    --hidden-fg: #6c6759;
+    --hidden-bg: #ece8de;
+    --hidden-border: #dcd5c4;
+    --p0-fg: #a3271f;
+    --p0-bg: #fbe2df;
+    --p1-fg: #a6650a;
+    --p1-bg: #fbeed4;
+    --p2-fg: #4a6b7a;
+    --p2-bg: #e2eef2;
+    --code-bg: #eee9dd;
+    --shadow: 0 1px 2px rgba(32,30,25,0.06), 0 8px 24px rgba(32,30,25,0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17160f;
+      --surface: #1f1e15;
+      --surface-2: #262417;
+      --border: #3a3626;
+      --text: #f1eee0;
+      --text-muted: #b4ad97;
+      --text-faint: #857f6a;
+      --accent: #ff8a52;
+      --accent-ink: #1a0d05;
+      --accent-soft: #3a2313;
+      --accent-soft-border: #5c3a1e;
+      --live-fg: #6fdb9a;
+      --live-bg: #143523;
+      --live-border: #235c3c;
+      --blocked-fg: #f0b955;
+      --blocked-bg: #3a2c0f;
+      --blocked-border: #5c471a;
+      --hidden-fg: #b4ad97;
+      --hidden-bg: #2a2818;
+      --hidden-border: #423d29;
+      --p0-fg: #ff8f86;
+      --p0-bg: #3a1512;
+      --p1-fg: #f0b955;
+      --p1-bg: #3a2c0f;
+      --p2-fg: #9dc3d4;
+      --p2-bg: #17272c;
+      --code-bg: #2a2818;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17160f;
+    --surface: #1f1e15;
+    --surface-2: #262417;
+    --border: #3a3626;
+    --text: #f1eee0;
+    --text-muted: #b4ad97;
+    --text-faint: #857f6a;
+    --accent: #ff8a52;
+    --accent-ink: #1a0d05;
+    --accent-soft: #3a2313;
+    --accent-soft-border: #5c3a1e;
+    --live-fg: #6fdb9a;
+    --live-bg: #143523;
+    --live-border: #235c3c;
+    --blocked-fg: #f0b955;
+    --blocked-bg: #3a2c0f;
+    --blocked-border: #5c471a;
+    --hidden-fg: #b4ad97;
+    --hidden-bg: #2a2818;
+    --hidden-border: #423d29;
+    --p0-fg: #ff8f86;
+    --p0-bg: #3a1512;
+    --p1-fg: #f0b955;
+    --p1-bg: #3a2c0f;
+    --p2-fg: #9dc3d4;
+    --p2-bg: #17272c;
+    --code-bg: #2a2818;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  h1, h2, h3, .label-font {
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  code, .mono {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+    font-size: 0.85em;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    max-width: 1240px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .shell { display: block; }
+    nav.toc { position: static !important; max-height: none !important; margin: 0 20px 24px !important; }
+  }
+
+  nav.toc {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 28px 18px 40px 24px;
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  nav.toc .brand {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  nav.toc .brand-sub {
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-bottom: 20px;
+  }
+  nav.toc .group-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    margin: 18px 0 6px;
+  }
+  nav.toc ul { list-style: none; margin: 0; padding: 0; }
+  nav.toc li a {
+    display: flex;
+    gap: 8px;
+    padding: 3px 6px;
+    margin: 0 -6px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    text-decoration: none;
+    color: var(--text-muted);
+  }
+  nav.toc li a:hover { background: var(--surface-2); color: var(--text); }
+  nav.toc li a .id { font-family: ui-monospace, monospace; color: var(--text-faint); min-width: 20px; }
+
+  main { padding: 28px 28px 80px; min-width: 0; }
+
+  header.doc-head {
+    padding: 8px 0 28px;
+    border-bottom: 3px solid var(--text);
+    margin-bottom: 32px;
+  }
+  header.doc-head .kicker {
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  header.doc-head h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  header.doc-head p.dek {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin: 0;
+  }
+  header.doc-head .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 16px;
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+  header.doc-head .meta-row b { color: var(--text); font-weight: 700; }
+
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 0 0 28px;
+    box-shadow: var(--shadow);
+  }
+  .callout h4 {
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    margin: 0 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .callout p, .callout li { font-size: 14px; color: var(--text-muted); margin: 4px 0; }
+  .callout ul { margin: 6px 0 0; padding-left: 20px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 0 0 36px;
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 12.5px;
+  }
+  .legend .item { display: flex; align-items: center; gap: 7px; color: var(--text-muted); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .chip.live { color: var(--live-fg); background: var(--live-bg); border-color: var(--live-border); }
+  .chip.blocked { color: var(--blocked-fg); background: var(--blocked-bg); border-color: var(--blocked-border); }
+  .chip.hidden { color: var(--hidden-fg); background: var(--hidden-bg); border-color: var(--hidden-border); }
+  .chip.p0 { color: var(--p0-fg); background: var(--p0-bg); }
+  .chip.p1 { color: var(--p1-fg); background: var(--p1-bg); }
+  .chip.p2 { color: var(--p2-fg); background: var(--p2-bg); }
+
+  .flow-divider {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 56px 0 8px;
+  }
+  .flow-divider .num {
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent-ink);
+    background: var(--accent);
+    padding: 3px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+  }
+  .flow-divider h2 {
+    font-size: 26px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .flow-intro {
+    color: var(--text-muted);
+    max-width: 68ch;
+    margin: 6px 0 32px;
+    font-size: 14.5px;
+  }
+
+  section.area {
+    margin-bottom: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 16px;
+  }
+  section.area > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  section.area > summary::-webkit-details-marker { display: none; }
+  section.area > summary .caret {
+    font-size: 11px;
+    color: var(--text-faint);
+    transition: transform 0.15s ease;
+    width: 12px;
+  }
+  section.area[open] > summary .caret { transform: rotate(90deg); }
+  section.area > summary .id-badge {
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-soft-border);
+    border-radius: 6px;
+    padding: 2px 7px;
+    min-width: 34px;
+    text-align: center;
+  }
+  section.area > summary .area-title {
+    font-weight: 700;
+    font-size: 15px;
+    flex: 1;
+  }
+  section.area > summary .count {
+    font-size: 11.5px;
+    color: var(--text-faint);
+    font-weight: 600;
+  }
+  .area-body { padding: 0 20px 20px; }
+  .area-note {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 0 0 14px;
+    padding-top: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .area-note code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 640px;
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  thead th {
+    text-align: left;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    background: var(--surface-2);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--surface-2); }
+  td.tc-id { font-family: ui-monospace, monospace; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  td.tc-name { font-weight: 700; min-width: 160px; }
+  td.tc-steps ol { margin: 0; padding-left: 16px; }
+  td.tc-steps li { margin-bottom: 2px; }
+  td.tc-steps { min-width: 260px; }
+  td.tc-expect { min-width: 220px; color: var(--text); }
+  td.tc-pri { text-align: center; }
+
+  footer.doc-foot {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="shell">
+  <nav class="toc" aria-label="Table of contents">
+    <div class="brand">Bib Exchange</div>
+    <div class="brand-sub">Test Suite Navigator</div>
+
+    <div class="group-title">Buyer flow</div>
+    <ul>
+      <li><a href="#B1"><span class="id">B1</span> Browse &amp; discovery</a></li>
+      <li><a href="#B2"><span class="id">B2</span> Entry — profile &amp; NRIC</a></li>
+      <li><a href="#B3"><span class="id">B3</span> Entry — category &amp; listing</a></li>
+      <li><a href="#B4"><span class="id">B4</span> Confirm &amp; reserve/purchase</a></li>
+      <li><a href="#B5"><span class="id">B5</span> Reservation countdown</a></li>
+      <li><a href="#B6"><span class="id">B6</span> Personal information</a></li>
+      <li><a href="#B7"><span class="id">B7</span> Additional questions</a></li>
+      <li><a href="#B8"><span class="id">B8</span> Locked entitlements</a></li>
+      <li><a href="#B9"><span class="id">B9</span> Add-on purchases</a></li>
+      <li><a href="#B10"><span class="id">B10</span> Race pack collection</a></li>
+      <li><a href="#B11"><span class="id">B11</span> Save &amp; review registration</a></li>
+      <li><a href="#B12"><span class="id">B12</span> Checkout &amp; payment</a></li>
+      <li><a href="#B13"><span class="id">B13</span> Resume via cart</a></li>
+      <li><a href="#B14"><span class="id">B14</span> Cart sheet integration</a></li>
+      <li><a href="#B15"><span class="id">B15</span> Cross-cutting &amp; edge cases</a></li>
+    </ul>
+
+    <div class="group-title">Seller flow</div>
+    <ul>
+      <li><a href="#S1"><span class="id">S1</span> List-to-market entry point</a></li>
+      <li><a href="#S2"><span class="id">S2</span> Listing dialog &amp; creation</a></li>
+      <li><a href="#S3"><span class="id">S3</span> Live listing state</a></li>
+      <li><a href="#S4"><span class="id">S4</span> Order list ribbon</a></li>
+      <li><a href="#S5"><span class="id">S5</span> My Listings — browse &amp; filter</a></li>
+      <li><a href="#S6"><span class="id">S6</span> Listing detail</a></li>
+      <li><a href="#S7"><span class="id">S7</span> Cancel listing</a></li>
+      <li><a href="#S8"><span class="id">S8</span> Status badges &amp; states</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <header class="doc-head">
+      <div class="kicker">QA Reference &middot; heyjom_website_lihm</div>
+      <h1>Bib Exchange Marketplace Test Suite</h1>
+      <p class="dek">
+        Full-flow test cases for the peer-to-peer bib resale feature, covering the buyer's
+        multi-step purchase wizard and the seller's listing management — grounded in the
+        current implementation under <code>src/feature/marketplace/</code>, now merged from
+        <code>feat/bib-exchange-marketplace</code> into <code>deploy/stage</code>.
+      </p>
+      <div class="meta-row">
+        <span><b>117</b> test cases</span>
+        <span><b>15</b> buyer areas</span>
+        <span><b>8</b> seller areas</span>
+        <span>Updated 19 Aug 2026</span>
+      </div>
+    </header>
+
+    <div class="callout">
+      <h4>Before you run this suite</h4>
+      <ul>
+        <li>Every repository call hits the real API — there is no demo/mock switch. Run against a staging environment with a seeded event that has active bib-exchange listings.</li>
+        <li>You need <b>two</b> logged-in test accounts: a <b>seller</b> holding a paid order for the seeded event, and a <b>buyer</b> account that did <i>not</i> register for that event (otherwise eligible-category checks reject them as already registered).</li>
+        <li>Reservation windows are set server-side per listing (observed 10–24 min) — the exchange countdown bar's duration is <b>not fixed</b>; don't hardcode an expected time, just confirm it counts down and expires.</li>
+        <li><span class="chip blocked">Blocked on backend</span> marks flows the UI supports but can't be reached yet because a required API field isn't shipped — file these as "cannot verify," not as bugs, unless the UI itself misbehaves.</li>
+      </ul>
+    </div>
+
+    <div class="legend" aria-label="Status legend">
+      <span class="item"><span class="chip live">Live</span> reachable end-to-end today</span>
+      <span class="item"><span class="chip blocked">Blocked</span> UI built, gated on a backend field</span>
+      <span class="item"><span class="chip hidden">Hidden</span> route/nav intentionally disabled</span>
+      <span class="item"><span class="chip p0">P0</span> blocks checkout/critical path</span>
+      <span class="item"><span class="chip p1">P1</span> high — visible functional gap</span>
+      <span class="item"><span class="chip p2">P2</span> medium — cosmetic/edge case</span>
+    </div>
+
+    <!-- ============================= BUYER FLOW ============================= -->
+    <div class="flow-divider"><span class="num">FLOW 1</span><h2>Buyer flow</h2></div>
+    <p class="flow-intro">
+      A buyer browses events with available bibs, picks a listing that matches their profile,
+      reserves and purchases it, fills in a real registration (personal info, questions,
+      add-ons), reviews the cart, and pays. Route: <code>/marketplace/[eventSlug]/exchange</code>.
+    </p>
+
+    <details class="area" id="B1" open>
+      <summary><span class="caret">▶</span><span class="id-badge">B1</span><span class="area-title">Browse &amp; discovery — <code>/marketplace</code></span><span class="count">5 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Backed by <code>GET /bib-exchange/events</code> — only returns events with at least one currently-available listing. Search/type filters are client params on the same query.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B1.1</td>
+                <td class="tc-name">Homepage lists events with listings</td>
+                <td class="tc-steps"><ol><li>Navigate to <code>/marketplace</code></li></ol></td>
+                <td class="tc-expect">Event cards render with banner, date badge, name, location, event-type badge, and "from &lt;price&gt;" using the real currency. Count above the grid matches the number of cards.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B1.2</td>
+                <td class="tc-name">Search filters the event list</td>
+                <td class="tc-steps"><ol><li>Type a known event name fragment into the search bar</li><li>Submit the search form (Enter or Search button)</li></ol></td>
+                <td class="tc-expect">Only matching events remain; result count updates. An empty query on submit restores the full list.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B1.3</td>
+                <td class="tc-name">Search with no matches</td>
+                <td class="tc-steps"><ol><li>Search for a nonsense string</li></ol></td>
+                <td class="tc-expect">"No events with bibs available right now." empty state shown, no console error.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B1.4</td>
+                <td class="tc-name">Event-type filter chips are visual no-ops</td>
+                <td class="tc-steps"><ol><li>Click "Running", "VR", "Night Run" chips in turn</li></ol></td>
+                <td class="tc-expect">Chip visually toggles active, but the list does <b>not</b> change — every event currently maps to "Running" server-side. Not a bug; confirm no crash/loading loop.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B1.5</td>
+                <td class="tc-name">"Coming soon" filters are inert</td>
+                <td class="tc-steps"><ol><li>Click "All locations" / "Any date" / "Any price"</li></ol></td>
+                <td class="tc-expect">Toast "This filter is coming soon." appears; list is unaffected.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B2">
+      <summary><span class="caret">▶</span><span class="id-badge">B2</span><span class="area-title">Entry step — profile &amp; NRIC</span><span class="count">7 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">First screen of the wizard (step index 0). Clicking an event card while logged out stores the return path in <code>localStorage.redirectAfterLogin</code> and sends the user to <code>/login</code> first.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B2.1</td>
+                <td class="tc-name">Logged-out click redirects through login</td>
+                <td class="tc-steps"><ol><li>Log out</li><li>Open <code>/marketplace</code>, click an event card</li><li>Complete login</li></ol></td>
+                <td class="tc-expect">Redirected to <code>/login</code>, then automatically forwarded to <code>/marketplace/{slug}/exchange</code> after successful login.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B2.2</td>
+                <td class="tc-name">Participant Type toggle</td>
+                <td class="tc-steps"><ol><li>Toggle "Myself" / "On Behalf"</li></ol></td>
+                <td class="tc-expect">Selected pill highlights; value persists across steps and lands in the final participant-save payload.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B2.3</td>
+                <td class="tc-name">Local NRIC auto-fills Sex &amp; DOB</td>
+                <td class="tc-steps"><ol><li>Select "Yes" under residency</li><li>Type a valid 12-digit Malaysian NRIC (e.g. <code>990101145678</code>)</li></ol></td>
+                <td class="tc-expect">Sex select and Date of Birth auto-populate from the NRIC the instant 12 digits are entered. Manually overriding either afterward is not clobbered by further NRIC edits.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B2.4</td>
+                <td class="tc-name">Non-local selection skips NRIC auto-fill</td>
+                <td class="tc-steps"><ol><li>Select "No" under residency</li><li>Type any 12-digit string in NRIC/Passport</li></ol></td>
+                <td class="tc-expect">Sex/DOB are not auto-populated; passport numbers of any format/length ≥ 6 chars are accepted.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B2.5</td>
+                <td class="tc-name">NRIC minimum length validation</td>
+                <td class="tc-steps"><ol><li>Enter fewer than 6 characters in NRIC/Passport</li><li>Try Next</li></ol></td>
+                <td class="tc-expect">Inline error "Enter a valid NRIC / Passport number"; step does not advance.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B2.6</td>
+                <td class="tc-name">Tee size selection resets category/listing</td>
+                <td class="tc-steps"><ol><li>Pick a category and a listing</li><li>Change the Event T-Shirt Size chip</li></ol></td>
+                <td class="tc-expect">Category and listing selections are cleared and must be re-picked — prevents a stale category/listing surviving a size change.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B2.7</td>
+                <td class="tc-name">Required-field validation blocks Next</td>
+                <td class="tc-steps"><ol><li>Leave Sex, DOB, or Tee Size empty</li><li>Click Next</li></ol></td>
+                <td class="tc-expect">Field-specific inline errors ("Select a date of birth", "Select a tee size", etc.); dialog does not open, step does not advance.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B3">
+      <summary><span class="caret">▶</span><span class="id-badge">B3</span><span class="area-title">Entry step — category &amp; listing selection</span><span class="count">6 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Eligibility via <code>GET /bib-exchange/events/{id}/eligible-categories</code>; listings via <code>GET /bib-exchange/events/{id}/listings</code>. Category browsing unlocks once Sex + DOB + Tee Size are all set.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B3.1</td>
+                <td class="tc-name">Category list gated on profile fields</td>
+                <td class="tc-steps"><ol><li>Leave DOB blank with Sex and Tee Size set</li></ol></td>
+                <td class="tc-expect">Hint text: "Please fill in your Sex, Date of Birth, and Event T-Shirt Size before selecting an event category." No category grid shown.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B3.2</td>
+                <td class="tc-name">DOB edits are debounced</td>
+                <td class="tc-steps"><ol><li>With Sex/Tee Size set, type a date of birth digit by digit in the native date input, watching network requests</li></ol></td>
+                <td class="tc-expect">Only one <code>eligible-categories</code> request fires ~500ms after typing stops, not one per keystroke/segment.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B3.3</td>
+                <td class="tc-name">Eligible categories show listing counts</td>
+                <td class="tc-steps"><ol><li>Complete Sex/DOB/Tee Size for a profile matching a real seeded category</li></ol></td>
+                <td class="tc-expect">Only categories the buyer is eligible for appear, each showing "N listing(s)" using the real <code>available_listings_count</code>.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B3.4</td>
+                <td class="tc-name">No eligible categories for profile</td>
+                <td class="tc-steps"><ol><li>Use a DOB/Sex combination that fails every category's eligibility rule (e.g. wrong age bracket)</li></ol></td>
+                <td class="tc-expect">"No eligible categories found for this profile." message; no crash.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B3.5</td>
+                <td class="tc-name">Listing browser scoped to category + size</td>
+                <td class="tc-steps"><ol><li>Select an eligible category with ≥1 listing</li></ol></td>
+                <td class="tc-expect">Listing panel appears below, showing each listing's tee size badge, category label, seller name, and price in the correct currency — all sized to the tee size chosen earlier.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B3.6</td>
+                <td class="tc-name">Category with zero listings for the size</td>
+                <td class="tc-steps"><ol><li>Select a category whose only listings are a different tee size</li></ol></td>
+                <td class="tc-expect">"No bibs of size {size} are currently listed for this category." shown instead of an empty list.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B4">
+      <summary><span class="caret">▶</span><span class="id-badge">B4</span><span class="area-title">Confirm dialog, reserve &amp; purchase</span><span class="count">5 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note"><code>POST /bib-exchange/listings/{id}/reserve</code> then <code>POST /bib-exchange/listings/{id}/purchase</code> (creates the real cart) fire back-to-back on Confirm.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B4.1</td>
+                <td class="tc-name">Next opens the confirm dialog</td>
+                <td class="tc-steps"><ol><li>Fill Entry step validly, pick a listing</li><li>Click Next</li></ol></td>
+                <td class="tc-expect">"Ready to exchange?" dialog opens showing the event name, category, and tee size; rules list does not name a specific reservation duration.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B4.2</td>
+                <td class="tc-name">Cancel returns to Entry unchanged</td>
+                <td class="tc-steps"><ol><li>Open the dialog</li><li>Click Cancel</li></ol></td>
+                <td class="tc-expect">Dialog closes; still on Entry step; no reserve/purchase call fired; form selections untouched.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B4.3</td>
+                <td class="tc-name">Confirm reserves, purchases, and advances</td>
+                <td class="tc-steps"><ol><li>Click Confirm</li></ol></td>
+                <td class="tc-expect">Confirm button disables while pending. On success: dialog closes, wizard jumps to Participant Details (step 2), progress dots show step 1 active, countdown bar appears at the reservation's real duration.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B4.4</td>
+                <td class="tc-name">Reserve failure (listing taken concurrently)</td>
+                <td class="tc-steps"><ol><li>Have a second buyer purchase the same listing first</li><li>Click Confirm on the first buyer's stale selection</li></ol></td>
+                <td class="tc-expect">Toast: "Failed to reserve this bib. It may no longer be available." Dialog stays open; user remains on Entry with no cart created.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B4.5</td>
+                <td class="tc-name">Purchase response mapped correctly</td>
+                <td class="tc-steps"><ol><li>Complete a successful Confirm</li><li>Inspect the network response of <code>purchase</code></li></ol></td>
+                <td class="tc-expect">Response's cart record <code>id</code> (not <code>cartId</code>) is what drives the registration-form bootstrap — Participant Details loads real data, not a blank/broken form.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B5">
+      <summary><span class="caret">▶</span><span class="id-badge">B5</span><span class="area-title">Reservation countdown</span><span class="count">4 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Active from step 1 onward. Duration is derived from <code>reserved_until</code> (reserve response, then superseded by the registration-form's own value once it resolves).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B5.1</td>
+                <td class="tc-name">Bar counts down every second</td>
+                <td class="tc-steps"><ol><li>Land on Participant Details after Confirm</li><li>Watch the bar for 10 seconds</li></ol></td>
+                <td class="tc-expect">Time displayed as <code>M:SS</code>, decrementing by one each second, never showing a negative value.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B5.2</td>
+                <td class="tc-name">Duration resyncs once registration-form loads</td>
+                <td class="tc-steps"><ol><li>Immediately after Confirm, note the initial countdown value</li><li>Wait for the registration-form fetch to resolve</li></ol></td>
+                <td class="tc-expect">Countdown updates to reflect the authoritative <code>registrationForm.reservedUntil</code> rather than staying on the reserve-only estimate.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B5.3</td>
+                <td class="tc-name">Expiry redirects to marketplace</td>
+                <td class="tc-steps"><ol><li>Let the countdown run to 0:00 (or seed a listing with a very short reservation window in staging)</li></ol></td>
+                <td class="tc-expect">Toast: "Your registration session has expired. Please start again." User is redirected to <code>/marketplace</code>. Listing becomes available to other buyers again.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B5.4</td>
+                <td class="tc-name">No specific duration promised pre-reserve</td>
+                <td class="tc-steps"><ol><li>Re-open the "Ready to exchange?" dialog for a different listing</li></ol></td>
+                <td class="tc-expect">Copy stays generic ("limited time... once reserved") — does not claim a fixed number of minutes, since the real window varies per listing.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B6">
+      <summary><span class="caret">▶</span><span class="id-badge">B6</span><span class="area-title">Personal information (Participant Details)</span><span class="count">6 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Rendered fully dynamically from <code>GET /bib-exchange/purchases/{cart_id}/registration-form</code>'s <code>information_form.optional</code> list, via <code>optional-field.tsx</code>'s <code>switch(field.formKey)</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B6.1</td>
+                <td class="tc-name">First/Last Name render on one row</td>
+                <td class="tc-steps"><ol><li>Open Participant Details for an event whose form configures adjacent first_name/last_name fields</li></ol></td>
+                <td class="tc-expect">Both inputs sit side-by-side in a two-column row; every other field is full-width.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B6.2</td>
+                <td class="tc-name">Emergency contact fields always render last</td>
+                <td class="tc-steps"><ol><li>Inspect field order regardless of the API's returned order</li></ol></td>
+                <td class="tc-expect">Emergency Contact Name/Number/Relation appear at the bottom of Personal Information, after every other field, even if the API lists them earlier.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B6.3</td>
+                <td class="tc-name">Special-cased fields use real widgets</td>
+                <td class="tc-steps"><ol><li>Locate the Nationality, Race, Blood Type, Country, State, Phone, and Emergency Number fields</li></ol></td>
+                <td class="tc-expect">Country/State use live <code>useCountries</code>/<code>useStates</code> data (State list repopulates when Country changes); Phone fields use the E.164 phone widget; Nationality/Race/Blood Type are selects with real option lists, not free text.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B6.4</td>
+                <td class="tc-name">Generic optional fields fall back to plain input</td>
+                <td class="tc-steps"><ol><li>Locate a field like Address, City, or Postcode</li></ol></td>
+                <td class="tc-expect">Renders as a plain text <code>Input</code>, value stored in <code>dynamicFieldAnswers</code> keyed by its <code>form_key</code>.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B6.5</td>
+                <td class="tc-name">Required-field validation (known subset)</td>
+                <td class="tc-steps"><ol><li>Leave First/Last Name, Email, Phone, Nationality, Race, Blood Type, Medical Condition, or Emergency Contact fields blank</li><li>Click Next</li></ol></td>
+                <td class="tc-expect">Inline errors per field (e.g. "Enter a valid email"); step does not advance until all are filled. "None" is an acceptable Medical Condition value.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B6.6</td>
+                <td class="tc-name">Country/State required regardless of pickup method</td>
+                <td class="tc-steps"><ol><li>Leave Shipping Country/State empty</li><li>Advance through to Complete Registration → Review</li></ol></td>
+                <td class="tc-expect">Save is rejected (client-side error on this step, or a 422 if bypassed) — these are required unconditionally, not just for Delivery.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B7">
+      <summary><span class="caret">▶</span><span class="id-badge">B7</span><span class="area-title">Additional questions</span><span class="count">7 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Fetched via <code>useQuestionByEventCategory</code> once the registration-form resolves an <code>eventCategoryDetailId</code>. Every configured question for the category is required to answer, not just pen questions.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B7.1</td>
+                <td class="tc-name">Text, radio, dropdown, checkbox types render</td>
+                <td class="tc-steps"><ol><li>Open a category configured with each question type</li></ol></td>
+                <td class="tc-expect">Each renders its correct widget: text input, radio group, select dropdown, or checkbox list; answers persist when navigating Previous/Next between steps.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B7.2</td>
+                <td class="tc-name">File upload question — new upload</td>
+                <td class="tc-steps"><ol><li>Click a file-upload question's dropzone</li><li>Select an image file</li></ol></td>
+                <td class="tc-expect">Filename chip appears with a Remove action; accept filter matches picture-upload questions when the description flags one.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B7.3</td>
+                <td class="tc-name">Pen questions render after normal questions</td>
+                <td class="tc-steps"><ol><li>Open a category with both pen and non-pen questions</li></ol></td>
+                <td class="tc-expect">Non-pen questions render first, pen questions after, all under one "Additional Questions" heading (no visual section break).</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B7.4</td>
+                <td class="tc-name">Seller's locked pen-question answer is read-only</td>
+                <td class="tc-steps"><ol><li>Purchase a listing whose seller already answered a pen question (e.g. predicted finish time / pen selection)</li></ol></td>
+                <td class="tc-expect">That specific question shows a lock icon and its resolved answer label in a read-only box — not an editable input. Other questions on the same category still collect a fresh answer.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B7.5</td>
+                <td class="tc-name">Missing required answer blocks the save</td>
+                <td class="tc-steps"><ol><li>Leave a required (non-locked) question unanswered</li><li>Click Next on Complete Registration</li></ol></td>
+                <td class="tc-expect">Toast: <code>Please answer "{question title}" before continuing.</code> Save is not attempted; step does not advance.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B7.6</td>
+                <td class="tc-name">Category with no configured questions</td>
+                <td class="tc-steps"><ol><li>Purchase a listing in a category with zero questions</li></ol></td>
+                <td class="tc-expect">"Additional Questions" section is omitted entirely; save still succeeds (an empty <code>questions</code> array is never submitted — the FE always sends the real fetched list).</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B7.7</td>
+                <td class="tc-name">File-upload answer switches save to multipart</td>
+                <td class="tc-steps"><ol><li>Answer a file-upload question with a real file</li><li>Advance to Review Registration</li><li>Inspect the participant-save network request</li></ol></td>
+                <td class="tc-expect">Request body is <code>multipart/form-data</code> with bracket-notation nesting; upload succeeds and the file is retrievable from the resulting participant record.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B8">
+      <summary><span class="caret">▶</span><span class="id-badge">B8</span><span class="area-title">Locked entitlements</span><span class="count">3 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Entitlements are the listing's own products (e.g. Event Tee, Finisher Tee) carried over from the original seller's registration — read-only for the buyer.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B8.1</td>
+                <td class="tc-name">Entitlements show real product photos</td>
+                <td class="tc-steps"><ol><li>Scroll to the Entitlement section on Participant Details</li></ol></td>
+                <td class="tc-expect">Each entitlement card shows the real product photo (matched by <code>eventProductId</code> against <code>GET /event/event-product/category-detail/{id}</code>), enlargeable on click; falls back to a text-placeholder box only if no image matches.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B8.2</td>
+                <td class="tc-name">Entitlement option is locked</td>
+                <td class="tc-steps"><ol><li>Attempt to interact with the entitlement's option field (e.g. size)</li></ol></td>
+                <td class="tc-expect">Field shows a lock icon and is not editable; option value matches the original seller's chosen size/option exactly.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B8.3</td>
+                <td class="tc-name">Quantity &gt; 1 displays multiplier</td>
+                <td class="tc-steps"><ol><li>Find/seed a listing whose entitlement has quantity &gt; 1</li></ol></td>
+                <td class="tc-expect">Product name shows "×N" suffix matching the real quantity.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B9">
+      <summary><span class="caret">▶</span><span class="id-badge">B9</span><span class="area-title">Add-on purchases (Complete Registration)</span><span class="count">5 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Optional products (<code>is_required === 0</code>) from the same event-product fetch, with the same stock/quantity rules as normal registration's product selector.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B9.1</td>
+                <td class="tc-name">No optional products</td>
+                <td class="tc-steps"><ol><li>Open Complete Registration for a category with no add-ons configured</li></ol></td>
+                <td class="tc-expect">"No optional items for this event." shown instead of an empty grid.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B9.2</td>
+                <td class="tc-name">Single-type add-on quantity stepper</td>
+                <td class="tc-steps"><ol><li>Use + / − on a single-type add-on (e.g. a Cap)</li></ol></td>
+                <td class="tc-expect">Quantity increments/decrements, floor 0; "−" at 0 does nothing (no negative quantity).</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B9.3</td>
+                <td class="tc-name">Configurable add-on requires an option before quantity</td>
+                <td class="tc-steps"><ol><li>Open a configurable add-on without selecting its option dropdown</li><li>Try to press "+"</li></ol></td>
+                <td class="tc-expect">"+" is disabled until an option is selected; selecting an option auto-sets quantity to 1.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B9.4</td>
+                <td class="tc-name">Stock-limited add-on caps at remaining stock</td>
+                <td class="tc-steps"><ol><li>Seed/find an add-on (or option) with <code>limited_stock</code> and low <code>remaining_stock</code></li><li>Increment past the remaining stock</li></ol></td>
+                <td class="tc-expect">Toast "Limited to 1 per participant"; quantity does not exceed remaining stock. Out-of-stock options are disabled with "(Out of stock)" label in the dropdown.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B9.5</td>
+                <td class="tc-name">Add-ons submit in the participant-save payload</td>
+                <td class="tc-steps"><ol><li>Select 1+ add-ons with quantity &gt; 0</li><li>Advance to Review Registration</li><li>Check <code>POST .../participant</code> request body</li></ol></td>
+                <td class="tc-expect"><code>products</code> array includes each selected add-on by <code>eventProductId</code>/<code>eventProductOptionId</code>/quantity, alongside the locked entitlements; zero-quantity selections are excluded.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B10">
+      <summary><span class="caret">▶</span><span class="id-badge">B10</span><span class="area-title">Race pack collection &amp; delivery address</span><span class="count">5 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Pickup options are gated on the registration-form's <code>racePackCollection.isPickup</code>/<code>isDelivery</code> flags. Delivery address fields only appear/validate for Delivery.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B10.1</td>
+                <td class="tc-name">Only supported pickup methods shown</td>
+                <td class="tc-steps"><ol><li>Open a category with only Self-Pickup enabled (no Delivery) server-side</li></ol></td>
+                <td class="tc-expect">Only the "Self-Pickup" button renders; no Delivery option offered.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B10.2</td>
+                <td class="tc-name">Selecting Delivery reveals address fields</td>
+                <td class="tc-steps"><ol><li>Select "Delivery" (when offered)</li></ol></td>
+                <td class="tc-expect">Shipping Address, City, Postcode inputs appear beneath the toggle.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B10.3</td>
+                <td class="tc-name">Delivery address required, self-pickup is not</td>
+                <td class="tc-steps"><ol><li>Select Delivery, leave Address/City/Postcode blank</li><li>Click Next</li></ol></td>
+                <td class="tc-expect">Inline errors ("Shipping address/city/postcode is required for delivery"); step blocked. Switching back to Self-Pickup clears the requirement and Next succeeds with the fields empty.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B10.4</td>
+                <td class="tc-name">No duplicate shipping country/state fields</td>
+                <td class="tc-steps"><ol><li>Inspect Complete Registration's Delivery section</li></ol></td>
+                <td class="tc-expect">Only Address/City/Postcode appear here — Country/State are not re-collected (they were already gathered once, unconditionally, on Participant Details).</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B10.5</td>
+                <td class="tc-name">shipping_collection_type reflects choice on Review</td>
+                <td class="tc-steps"><ol><li>Pick either method, complete the save</li><li>Check Review Registration's "Race Pack Collection" value</li></ol></td>
+                <td class="tc-expect">Value shown is humanized from the participant record's own <code>shipping_collection_type</code> ("Self Pickup" / "Delivery"), not local form state.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B11">
+      <summary><span class="caret">▶</span><span class="id-badge">B11</span><span class="area-title">Save &amp; Review Registration</span><span class="count">8 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Complete Registration → Review is the real save point (<code>POST .../participant</code>), mirroring normal registration's timing. Review Registration now renders fully off <code>GET /cart/summary/{cart_id}</code> (<code>cart-summary.ts</code> helpers) instead of local form state, and has no "Previous" — going back to edit routes through a pencil button on the summary card instead, which repopulates Complete Registration from the cart's saved participant first.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B11.1</td>
+                <td class="tc-name">Next button shows saving state</td>
+                <td class="tc-steps"><ol><li>Click Next on Complete Registration with a valid form</li></ol></td>
+                <td class="tc-expect">Button reads "Saving..." and disables until the participant save + cart summary + TnC fetch all resolve.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B11.2</td>
+                <td class="tc-name">Save failure keeps the buyer on the step</td>
+                <td class="tc-steps"><ol><li>Trigger a save-time validation failure (e.g. simulate a 422 by temporarily clearing a required backend field)</li></ol></td>
+                <td class="tc-expect">Toast shows the server's error message (or a fallback); step does not advance; entered data is preserved.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B11.3</td>
+                <td class="tc-name">Review renders the API's saved record, not local state</td>
+                <td class="tc-steps"><ol><li>Reach Review Registration</li><li>Compare every displayed field — name, category, NRIC/Passport, email, birthdate, address, phone, blood type, medical condition, emergency contact name/number/relation, products, race pack collection — against the actual saved participant (e.g. via a direct cart-summary check)</li></ol></td>
+                <td class="tc-expect">All values match the cart summary API response exactly (<code>GET /cart/summary/{cart_id}</code>), including product option lines only where an option genuinely exists. A field with no saved value (e.g. blank medical condition) is omitted rather than shown as an empty row.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B11.4</td>
+                <td class="tc-name">Products list includes both entitlements and add-ons</td>
+                <td class="tc-steps"><ol><li>Select at least one add-on, complete the save</li><li>Check Review Registration's Products group</li></ol></td>
+                <td class="tc-expect">Both the locked entitlement(s) and the selected add-on(s) appear, each with correct quantity.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B11.5</td>
+                <td class="tc-name">Loading state before cart summary resolves</td>
+                <td class="tc-steps"><ol><li>Throttle network, land on Review Registration</li></ol></td>
+                <td class="tc-expect">"Loading your registration summary…" shown instead of a blank/broken card while the fetch is in flight.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B11.6</td>
+                <td class="tc-name">Pencil edit button repopulates Participant Details</td>
+                <td class="tc-steps"><ol><li>On Review Registration, click the pencil button on the summary card</li><li>Inspect the Participant Details fields you land on, then step forward into Complete Registration</li></ol></td>
+                <td class="tc-expect">Routes back to Participant Details (step index 1) with every field the form owns — NRIC, sex, DOB, name, email, phone, nationality, race, blood type, medical condition, emergency contact, pickup/shipping details — repopulated from the cart's saved participant, not left blank. Stepping forward again and saving succeeds without a 422.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B11.7</td>
+                <td class="tc-name">Stepper dots block jumping back from Review Registration</td>
+                <td class="tc-steps"><ol><li>On Review Registration, click an earlier progress dot (e.g. Participant Details or Complete Registration)</li></ol></td>
+                <td class="tc-expect">Toast: "Please click edit button to modify."; step does not change — only the pencil button (B11.6) can return to Complete Registration from here.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B11.8</td>
+                <td class="tc-name">Participant answers render text vs. image-upload answers correctly</td>
+                <td class="tc-steps"><ol><li>Complete Registration with a category that has both a text question and a file-upload question (e.g. "Upload Selfie")</li><li>Reach Review Registration and check the Race Information group</li></ol></td>
+                <td class="tc-expect">Text answers show as plain text under the question label; an uploaded file's URL renders as a clickable thumbnail image instead of a raw link. Products group is omitted entirely when the participant has zero products (no entitlements/add-ons), instead of rendering an empty box.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B12">
+      <summary><span class="caret">▶</span><span class="id-badge">B12</span><span class="area-title">Checkout &amp; payment</span><span class="count">8 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note"><code>POST /payments/make-payment/{cart_id}</code>, gateway hardcoded to <code>eghl</code>, same as normal registration. The order summary card now itemizes off the real cart participant record (category fee, each product line with its option and additional charges, category additional charges, shipping fee, admin fee, and any promos) instead of a flat category-fee + free-tee placeholder.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B12.1</td>
+                <td class="tc-name">Grand total and itemized order summary reflect the real cart</td>
+                <td class="tc-steps"><ol><li>Reach Checkout Summary for a cart with at least one add-on product</li><li>Compare each line (Category Fee, each product with its option/additional charges, category additional charges, Shipping Fee, Admin Fee, Sub Total, Grand Total) against the cart summary API</li></ol></td>
+                <td class="tc-expect">Every line matches <code>cartSummary.cart_participants[0]</code>'s real amounts in the real currency; "Grand Total" shows "Calculating..." only while loading, never a stale/zero value after load. Shipping Fee row is present only when <code>shipping_collection_type</code> is <code>delivery</code>.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B12.2</td>
+                <td class="tc-name">Promo code is a disabled placeholder</td>
+                <td class="tc-steps"><ol><li>Type a code, click "Apply Promo"</li></ol></td>
+                <td class="tc-expect">Toast "Promo codes are not available yet."; grand total unaffected.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B12.3</td>
+                <td class="tc-name">Payment blocked until TnC agreed</td>
+                <td class="tc-steps"><ol><li>Leave the TnC checkbox unchecked</li></ol></td>
+                <td class="tc-expect">"Proceed to Payment" stays disabled while <code>agreeTnc</code> is false, or while cart summary is still loading.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B12.4</td>
+                <td class="tc-name">"Agree to All" submits every fetched TNC id</td>
+                <td class="tc-steps"><ol><li>Click "Agree to All"</li><li>Submit payment</li><li>Inspect the make-payment request</li></ol></td>
+                <td class="tc-expect">Checkbox becomes checked; <code>event_tnc_ids</code> in the payload includes every id from <code>getEventTncsByCart</code>, not an empty array.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B12.5</td>
+                <td class="tc-name">Successful payment redirects to the gateway</td>
+                <td class="tc-steps"><ol><li>Agree to TnC</li><li>Click "Proceed to Payment"</li></ol></td>
+                <td class="tc-expect">Button shows "Processing..."; browser document is overwritten via the gateway's self-submitting HTML form (same mechanism as normal registration), landing the buyer at the eGHL payment page.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B12.6</td>
+                <td class="tc-name">Payment kickoff failure surfaces a toast</td>
+                <td class="tc-steps"><ol><li>Simulate a make-payment failure (e.g. invalid cart state)</li></ol></td>
+                <td class="tc-expect">Toast with server error message or "Failed to start payment"; buyer stays on Checkout Summary, no blank screen.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B12.7</td>
+                <td class="tc-name">Expired reservation (409) on payment submit cleans up and redirects</td>
+                <td class="tc-steps"><ol><li>Reach Checkout Summary and let the reservation window lapse without submitting (or simulate the make-payment call returning 409 "Your reservation has expired. Reserve the listing again.")</li><li>Click "Proceed to Payment"</li></ol></td>
+                <td class="tc-expect">Toast: "Your reservation has expired. Please reserve the bib again."; the orphaned cart is deleted (<code>DELETE /cart/destroy/{id}</code>); buyer is redirected to <code>/marketplace</code> instead of staying on a dead cart. A delete failure (already gone) still redirects.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B12.8</td>
+                <td class="tc-name">Free cart zeroes every line, including the struck-through original</td>
+                <td class="tc-steps"><ol><li>Reach Checkout Summary for a cart where <code>cartSummary.is_free</code> is true (e.g. a 100%-off promo)</li></ol></td>
+                <td class="tc-expect">Every line (category fee, products, additional charges, shipping, admin fee, Sub Total, Grand Total) displays as 0.00 in the real currency, not the pre-discount amount.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B13">
+      <summary><span class="caret">▶</span><span class="id-badge">B13</span><span class="area-title">Resume an in-progress purchase via cart</span><span class="count">7 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Landing on <code>/marketplace/{slug}/exchange?cart={id}</code> (via the cart sheet's "Continue") skips Entry/reserve/purchase entirely. On mount it now always fetches <code>GET /cart/summary/{cart_id}</code> before rendering any step — a full-page loader covers this check so the buyer never flashes through the wrong step.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B13.1</td>
+                <td class="tc-name">Resume before Complete Registration lands on Participant Details</td>
+                <td class="tc-steps"><ol><li>Start a purchase, leave before finishing Complete Registration</li><li>Open the cart sheet, click Continue on that marketplace item</li></ol></td>
+                <td class="tc-expect">A loader shows briefly while the cart summary is checked, then lands on step 2 (Participant Details) with no flicker through Entry; the Entry progress dot is hidden from the indicator entirely.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B13.2</td>
+                <td class="tc-name">listingId syncs from the bootstrap</td>
+                <td class="tc-steps"><ol><li>Resume a cart</li><li>Check Checkout Summary's listing-dependent fields (event name, category)</li></ol></td>
+                <td class="tc-expect">Listing-derived display values are correct even though Entry never ran to set <code>listingId</code> directly.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B13.3</td>
+                <td class="tc-name">Event vanished from the public list still resolves</td>
+                <td class="tc-steps"><ol><li>Resume a cart for an event whose only listing is now taken (so it drops out of <code>GET /bib-exchange/events</code>)</li></ol></td>
+                <td class="tc-expect">Falls back to the general event-by-slug lookup; page loads normally instead of showing "Event not found."</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B13.4</td>
+                <td class="tc-name">Lapsed reservation deletes the orphaned cart</td>
+                <td class="tc-steps"><ol><li>Wait until a resumed cart's reservation has fully lapsed server-side</li><li>Open the resume link again</li></ol></td>
+                <td class="tc-expect">Toast: "This bib is no longer reserved. The listing has been released back to the marketplace." <code>DELETE /cart/destroy/{id}</code> fires; redirected to <code>/marketplace</code>; the cart no longer appears in <code>GET /cart</code>.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B13.5</td>
+                <td class="tc-name">Timeout on resume also cleans up the cart</td>
+                <td class="tc-steps"><ol><li>Simulate a registration-form request timeout while resuming</li></ol></td>
+                <td class="tc-expect">Same delete-and-redirect behavior as B13.4 (timeout message is treated as unrecoverable, same as a lapsed reservation).</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B13.6</td>
+                <td class="tc-name">Other resume failures redirect without deleting</td>
+                <td class="tc-steps"><ol><li>Resume a cart that's already been paid</li></ol></td>
+                <td class="tc-expect">Toast: "This registration could not be resumed. It may have expired or already been completed." Redirected to <code>/marketplace</code>, but the cart is <b>not</b> deleted (unknown safety).</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B13.7</td>
+                <td class="tc-name">Resume after Complete Registration jumps straight to Review Registration</td>
+                <td class="tc-steps"><ol><li>Complete Registration for a cart, then leave before payment</li><li>Open the cart sheet, click Continue on that marketplace item</li></ol></td>
+                <td class="tc-expect">Since <code>cart_participants</code> already has a saved entry, skips Participant Details and Complete Registration entirely and lands on Review Registration (step index 3) with the saved participant's real data — the buyer is not made to re-fill the form.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B14">
+      <summary><span class="caret">▶</span><span class="id-badge">B14</span><span class="area-title">Cart sheet integration</span><span class="count">4 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Shared <code>CartSheet</code> component, used by both the main header and the marketplace header. A bib-exchange cart is flagged by <code>is_bib_exchange</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B14.1</td>
+                <td class="tc-name">Marketplace filter isolates exchange items</td>
+                <td class="tc-steps"><ol><li>Open the cart sheet with both a normal registration cart and a marketplace cart present</li><li>Click the "Marketplace" filter tab</li></ol></td>
+                <td class="tc-expect">Only items with <code>is_bib_exchange: true</code> remain, each tagged with a "Marketplace" badge on the card.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B14.2</td>
+                <td class="tc-name">Continue routes marketplace items correctly</td>
+                <td class="tc-steps"><ol><li>Click Continue on a marketplace cart item</li></ol></td>
+                <td class="tc-expect">Routes to <code>/marketplace/{event.slug}/exchange?cart={cart.id}</code>, not the normal registration join URL.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B14.3</td>
+                <td class="tc-name">Remove copy differs for a bib-exchange cart</td>
+                <td class="tc-steps"><ol><li>Click Remove on a marketplace cart item</li></ol></td>
+                <td class="tc-expect">Confirm dialog reads "Cancel this exchange?" / "The bib will go back on the marketplace for other buyers. This can't be undone." — not the generic registration copy.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B14.4</td>
+                <td class="tc-name">Removing a marketplace cart releases the listing</td>
+                <td class="tc-steps"><ol><li>Confirm removal of a marketplace cart item</li><li>Immediately check <code>/marketplace/{slug}/exchange</code>'s listing browser as another buyer</li></ol></td>
+                <td class="tc-expect">The listing reappears as available; cart count decrements; item disappears from the sheet.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="B15">
+      <summary><span class="caret">▶</span><span class="id-badge">B15</span><span class="area-title">Cross-cutting &amp; edge cases</span><span class="count">6 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">B15.1</td>
+                <td class="tc-name">Progress dots reflect current step, hide Entry when resuming</td>
+                <td class="tc-steps"><ol><li>Compare a fresh purchase's progress indicator against a resumed one</li></ol></td>
+                <td class="tc-expect">Fresh flow shows all 5 steps; resumed flow shows 4 (Entry dot hidden), and dot indices still line up correctly with the visible steps.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B15.2</td>
+                <td class="tc-name">"Back to Events" abandons an unreserved Entry</td>
+                <td class="tc-steps"><ol><li>On Entry step, click "Back to Events" / Cancel</li></ol></td>
+                <td class="tc-expect">Returns to <code>/marketplace</code> with no cart/reservation created.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B15.3</td>
+                <td class="tc-name">Previous on Participant Details when resuming exits to marketplace</td>
+                <td class="tc-steps"><ol><li>Resume a cart (lands on Participant Details)</li><li>Click Previous</li></ol></td>
+                <td class="tc-expect">Routes to <code>/marketplace</code> (there's no Entry step to go back to), rather than a broken/empty step.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B15.4</td>
+                <td class="tc-name">Invalid event slug</td>
+                <td class="tc-steps"><ol><li>Navigate to <code>/marketplace/does-not-exist/exchange</code></li></ol></td>
+                <td class="tc-expect">"Event not found." message, no crash, no infinite loading spinner.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B15.5</td>
+                <td class="tc-name">Browser refresh mid-flow</td>
+                <td class="tc-steps"><ol><li>Reach Participant Details on a fresh (non-resumed) purchase</li><li>Refresh the page</li></ol></td>
+                <td class="tc-expect">Since a fresh purchase's cart id lives only in memory, refresh loses wizard progress and returns to Entry (or the cart can subsequently be resumed from the cart sheet) — confirm this is the actual behavior and not a silent broken state.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">B15.6</td>
+                <td class="tc-name">Keyboard-only completion</td>
+                <td class="tc-steps"><ol><li>Complete the entire buyer flow using only Tab/Shift+Tab/Enter/Space</li></ol></td>
+                <td class="tc-expect">Every control (pill buttons, selects, radio groups, checkboxes, file dropzone, dialogs) is reachable and operable; focus state is visible throughout.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- ============================= SELLER FLOW ============================= -->
+    <div class="flow-divider"><span class="num">FLOW 2</span><h2>Seller flow</h2></div>
+    <p class="flow-intro">
+      A participant who already holds a paid order lists their ticket for resale from the
+      order detail page, manages it under <code>/marketplace/listings</code>, and can cancel
+      it any time before it sells.
+    </p>
+
+    <div class="callout" style="border-left-color: var(--blocked-fg);">
+      <h4><span class="chip blocked">Blocked on backend</span> Listing entry point can't be reached yet</h4>
+      <p>
+        <code>ListTicketBanner</code> only renders when <code>order_participant.bib_exchange.can_list</code>
+        is present on <code>GET /order/{id}/show</code> — the real endpoint doesn't return that field yet, so
+        the "Not going? Sell your spot." banner will not appear for any order in its current state.
+        S1–S4 below are UI-verifiable by temporarily hardcoding a <code>bib_exchange</code> value on a
+        participant in <code>useOrderById</code>'s response (see <code>docs/bib-exchange-marketplace.md</code>,
+        "Local development"); they are <b>not</b> reachable through the real backend today. S5–S8 (My
+        Listings / detail / cancel / status badges) are fully live via existing listings created any other way
+        (e.g. directly through the API) and should be tested end-to-end as normal.
+      </p>
+    </div>
+
+    <details class="area" id="S1">
+      <summary><span class="caret">▶</span><span class="id-badge">S1</span><span class="area-title">"List to Market" entry point on the order page</span><span class="count">4 cases <span class="chip blocked">Blocked on backend</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Lives on <code>src/components/orders/participant-ticket.tsx</code>, outside the marketplace route tree.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">S1.1</td>
+                <td class="tc-name">Banner hidden when not eligible</td>
+                <td class="tc-steps"><ol><li>Open a ticket where <code>can_list</code> is false/absent and no listing exists</li></ol></td>
+                <td class="tc-expect">No banner renders at all — order page looks identical to today's production behavior.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S1.2</td>
+                <td class="tc-name">Banner appears when eligible (dev override)</td>
+                <td class="tc-steps"><ol><li>Hardcode <code>can_list: true</code> on a participant per the dev-mode workaround</li><li>Reload the order/ticket page</li></ol></td>
+                <td class="tc-expect">Primary-colored "Not going? Sell your spot." banner appears with a "List to Market" button.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S1.3</td>
+                <td class="tc-name">Banner reflects an already-active listing</td>
+                <td class="tc-steps"><ol><li>Hardcode <code>listingId</code> + <code>listingStatus: "active"</code></li></ol></td>
+                <td class="tc-expect">Green "Live on the marketplace" banner shown instead, with a "View listings →" link and a Cancel button — not the sell-your-spot CTA.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S1.4</td>
+                <td class="tc-name">Both flat props flow through unchanged</td>
+                <td class="tc-steps"><ol><li>Inspect <code>ListTicketBanner</code>'s props as passed from <code>participant-ticket.tsx</code></li></ol></td>
+                <td class="tc-expect">Only primitives (<code>orderId</code>, <code>orderParticipantId</code>, event/category/tee/price/currency strings) are passed — component stays decoupled from the <code>Order</code>/<code>OrderParticipant</code> types.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="S2">
+      <summary><span class="caret">▶</span><span class="id-badge">S2</span><span class="area-title">List Ticket dialog &amp; creation</span><span class="count">4 cases <span class="chip blocked">Blocked on backend</span></span></summary>
+      <div class="area-body">
+        <p class="area-note"><code>createListing</code> (<code>POST /bib-exchange/listings</code>) is fully wired and callable once the dialog opens — only the entry point is gated.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">S2.1</td>
+                <td class="tc-name">Dialog shows the correct ticket summary</td>
+                <td class="tc-steps"><ol><li>Click "List to Market"</li></ol></td>
+                <td class="tc-expect">Dialog opens with the real event name, category label, tee size, and refund price shown; rules list matches the seller terms (slot-only, add-ons stay with seller, refund amount, cancel-anytime).</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S2.2</td>
+                <td class="tc-name">Cancel closes without creating a listing</td>
+                <td class="tc-steps"><ol><li>Open the dialog</li><li>Click Cancel</li></ol></td>
+                <td class="tc-expect">Dialog closes; no <code>createListing</code> request fired; order page unchanged.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S2.3</td>
+                <td class="tc-name">Confirm Listing creates it and flips the banner immediately</td>
+                <td class="tc-steps"><ol><li>Click "Confirm Listing"</li></ol></td>
+                <td class="tc-expect">Button disables while pending; on success, toast "Your ticket is now listed on the marketplace."; dialog closes; banner switches to the green "Live" state <b>without a page reload</b> (local override), even before the order query itself refetches.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S2.4</td>
+                <td class="tc-name">Creation failure surfaces a toast</td>
+                <td class="tc-steps"><ol><li>Simulate a creation failure (e.g. an already-listed order participant)</li></ol></td>
+                <td class="tc-expect">Toast with server error or "Failed to list this ticket"; dialog stays open; banner does not flip to "Live".</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="S3">
+      <summary><span class="caret">▶</span><span class="id-badge">S3</span><span class="area-title">Live listing banner state</span><span class="count">3 cases <span class="chip blocked">Blocked on backend</span></span></summary>
+      <div class="area-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">S3.1</td>
+                <td class="tc-name">"View listings" link routes correctly</td>
+                <td class="tc-steps"><ol><li>With a live listing shown, click "View listings →"</li></ol></td>
+                <td class="tc-expect">Navigates to <code>/marketplace/listings</code>.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S3.2</td>
+                <td class="tc-name">Cancel from the order-page banner</td>
+                <td class="tc-steps"><ol><li>Click Cancel on the "Live on the marketplace" banner</li></ol></td>
+                <td class="tc-expect">Button disables while pending; on success, toast "Listing cancelled."; banner reverts to the "Not going? Sell your spot." state via local override; order query is invalidated for eventual refetch.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S3.3</td>
+                <td class="tc-name">Cancel failure keeps the listing shown as live</td>
+                <td class="tc-steps"><ol><li>Simulate a cancel failure</li></ol></td>
+                <td class="tc-expect">Toast with error message; banner remains in the "Live" state (no false revert).</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="S4">
+      <summary><span class="caret">▶</span><span class="id-badge">S4</span><span class="area-title">Order list "Listed on Marketplace" ribbon</span><span class="count">2 cases <span class="chip blocked">Blocked on backend</span></span></summary>
+      <div class="area-body">
+        <p class="area-note"><code>src/components/order/order-card.tsx</code> — shown when any participant on the order has an active bib-exchange listing.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">S4.1</td>
+                <td class="tc-name">Ribbon appears on the order card banner</td>
+                <td class="tc-steps"><ol><li>View the order list with a participant flagged <code>listing_status: "active"</code></li></ol></td>
+                <td class="tc-expect">Black ribbon overlay with a cart icon reading "Listed on Marketplace" across the top of the card's banner image.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S4.2</td>
+                <td class="tc-name">Ribbon absent for sold/cancelled listings</td>
+                <td class="tc-steps"><ol><li>Same order with the participant's <code>listing_status</code> set to <code>sold</code> or <code>cancelled</code></li></ol></td>
+                <td class="tc-expect">Ribbon does not render — only <code>active</code> triggers it.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="S5">
+      <summary><span class="caret">▶</span><span class="id-badge">S5</span><span class="area-title">My Listings — browse &amp; filter</span><span class="count">6 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Route <code>/marketplace/listings</code>. Backed by <code>GET /bib-exchange/listings</code>, filtered client-side (the backend's status enum doesn't cover the FE's combined "pending" filter).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">S5.1</td>
+                <td class="tc-name">All listings render as cards</td>
+                <td class="tc-steps"><ol><li>Navigate to <code>/marketplace/listings</code> as a seller with ≥2 listings in different states</li></ol></td>
+                <td class="tc-expect">Each card shows banner, event name, category/tee subtitle, buyer name or "No buyer yet", and a status badge matching the listing's real status.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S5.2</td>
+                <td class="tc-name">Status filter tabs narrow the list</td>
+                <td class="tc-steps"><ol><li>Click Active / Sold / Cancelled / Pending in turn</li></ol></td>
+                <td class="tc-expect">Grid updates to only listings matching that filter; "All" restores the full set.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S5.3</td>
+                <td class="tc-name">Pending badge count is accurate</td>
+                <td class="tc-steps"><ol><li>With N listings in a pending sub-state, check the "Pending" tab's badge</li></ol></td>
+                <td class="tc-expect">Badge count equals N and is only shown when N &gt; 0.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S5.4</td>
+                <td class="tc-name">Search matches by event name (client-side)</td>
+                <td class="tc-steps"><ol><li>Type a partial event name into the search box</li></ol></td>
+                <td class="tc-expect">Grid narrows to matching listings, case-insensitively; combines correctly with the active status filter (both apply simultaneously).</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S5.5</td>
+                <td class="tc-name">Empty state per filter</td>
+                <td class="tc-steps"><ol><li>Select a filter with zero matching listings (e.g. Cancelled, if none exist)</li></ol></td>
+                <td class="tc-expect">"No listings found for this filter." message shown.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S5.6</td>
+                <td class="tc-name">Card click opens the listing detail</td>
+                <td class="tc-steps"><ol><li>Click a listing card</li></ol></td>
+                <td class="tc-expect">Navigates to <code>/marketplace/listings/{id}</code> for that exact listing.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="S6">
+      <summary><span class="caret">▶</span><span class="id-badge">S6</span><span class="area-title">Listing detail page</span><span class="count">5 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note">Route <code>/marketplace/listings/[id]</code>. Same <code>GET /bib-exchange/listings/{id}</code> as the buyer-facing detail.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">S6.1</td>
+                <td class="tc-name">Ticket summary card is complete</td>
+                <td class="tc-steps"><ol><li>Open a listing's detail page</li></ol></td>
+                <td class="tc-expect">Shows seller name, status badge, category badges, pickup-method badge, entitlements list (with size + "(Unisex)" suffix when applicable), add-ons list, and grand total in the correct currency.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S6.2</td>
+                <td class="tc-name">Empty entitlements/add-ons fall back to copy</td>
+                <td class="tc-steps"><ol><li>Open a listing with no addons and/or no entitlements data</li></ol></td>
+                <td class="tc-expect">"No entitlements listed" / "No Addons" shown instead of a blank line.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S6.3</td>
+                <td class="tc-name">Nonexistent listing id</td>
+                <td class="tc-steps"><ol><li>Navigate to <code>/marketplace/listings/does-not-exist</code></li></ol></td>
+                <td class="tc-expect">"Listing not found." shown, no crash.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S6.4</td>
+                <td class="tc-name">"View Ticket" is a placeholder</td>
+                <td class="tc-steps"><ol><li>Click "View Ticket"</li></ol></td>
+                <td class="tc-expect">Toast "Ticket view is coming soon." — no navigation.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S6.5</td>
+                <td class="tc-name">Buyer info reflects listing state</td>
+                <td class="tc-steps"><ol><li>Compare an unsold listing's "Exchange Request Details" against a sold one</li></ol></td>
+                <td class="tc-expect">Unsold: "No BUYER details available." Sold/pending: buyer name, category badges, pickup badge, email (or "Not available"), and request status label + badge.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="S7">
+      <summary><span class="caret">▶</span><span class="id-badge">S7</span><span class="area-title">Cancel listing</span><span class="count">4 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <p class="area-note"><code>DELETE /bib-exchange/listings/{id}</code>, available from both the detail page and the order-page banner (S3.2).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">S7.1</td>
+                <td class="tc-name">Cancel button only offered for active listings</td>
+                <td class="tc-steps"><ol><li>Open a listing whose status is not <code>active</code> (e.g. <code>sold</code>)</li></ol></td>
+                <td class="tc-expect">"Cancel Listing" button is not rendered at all.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S7.2</td>
+                <td class="tc-name">Cancel requires confirmation</td>
+                <td class="tc-steps"><ol><li>Click "Cancel Listing" on an active listing</li></ol></td>
+                <td class="tc-expect">Alert dialog: "Cancel this listing?" / "Your bib will be removed from the marketplace and no longer available for exchange." with "Keep Listing" / "Cancel Listing" actions.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S7.3</td>
+                <td class="tc-name">Confirming cancellation updates the listing</td>
+                <td class="tc-steps"><ol><li>Confirm "Cancel Listing" in the alert dialog</li></ol></td>
+                <td class="tc-expect">Toast "Listing cancelled."; listing status reflects <code>cancelled</code> on next load (badge updates, Cancel button disappears); listing no longer appears to buyers browsing that category.</td>
+                <td class="tc-pri"><span class="chip p0">P0</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S7.4</td>
+                <td class="tc-name">"Keep Listing" aborts the cancellation</td>
+                <td class="tc-steps"><ol><li>Open the confirm dialog, click "Keep Listing"</li></ol></td>
+                <td class="tc-expect">Dialog closes; no delete request fired; listing unchanged.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="area" id="S8">
+      <summary><span class="caret">▶</span><span class="id-badge">S8</span><span class="area-title">Status badges &amp; states</span><span class="count">3 cases <span class="chip live">Live</span></span></summary>
+      <div class="area-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Case</th><th>Steps</th><th>Expected result</th><th>Pri</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="tc-id">S8.1</td>
+                <td class="tc-name">Listing status badge covers every enum value</td>
+                <td class="tc-steps"><ol><li>Find or seed a listing in each of: active, pending_payment, sold, cancelled, expired</li></ol></td>
+                <td class="tc-expect">Badge label/color: Active (green), Pending Payment (amber), Sold (amber), Cancelled (red), Expired (gray) — matches on both the My Listings grid and the detail page.</td>
+                <td class="tc-pri"><span class="chip p1">P1</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S8.2</td>
+                <td class="tc-name">Request status badge covers every enum value</td>
+                <td class="tc-steps"><ol><li>Find or seed requests in each of: pending_accept, pending_payment, sold, cancelled</li></ol></td>
+                <td class="tc-expect">Badge label/color: Pending Accept Request (amber), Pending Payment (amber), Sold / Exchanged (green), Cancelled (red).</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+              <tr>
+                <td class="tc-id">S8.3</td>
+                <td class="tc-name">Status ribbon overlay on pending sub-statuses</td>
+                <td class="tc-steps"><ol><li>View a card whose request is <code>pending_accept</code> or <code>pending_payment</code></li></ol></td>
+                <td class="tc-expect">Black overlay ribbon across the banner image top edge shows the matching label; no ribbon for <code>sold</code>/<code>cancelled</code>.</td>
+                <td class="tc-pri"><span class="chip p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <footer class="doc-foot">
+      Sourced from <code>src/feature/marketplace/</code> and <code>docs/bib-exchange-marketplace.md</code>, now
+      merged from <code>feat/bib-exchange-marketplace</code> into <code>deploy/stage</code>. Endpoint paths and
+      field names are quoted directly from the implementation to keep this suite from drifting out of sync —
+      re-check against the docs file if the branch has moved on since 19 Aug 2026.
+    </footer>
+  </main>
+</div>
+
+</body></html>
