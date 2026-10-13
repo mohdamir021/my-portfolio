@@ -4,11 +4,12 @@
 	import Skills from '$lib/components/sections/Skills.svelte';
 	import Projects from '$lib/components/sections/Projects.svelte';
 	import Contact from '$lib/components/sections/Contact.svelte';
+	import { pageTitle, site } from '$lib/site';
 </script>
 
 <svelte:head>
-	<title>Amir — Software Developer</title>
-	<meta name="description" content="Software Developer — I build things for the web, clean, fast, and intentional." />
+	<title>{pageTitle}</title>
+	<meta name="description" content={site.description} />
 </svelte:head>
 
 <Hero />

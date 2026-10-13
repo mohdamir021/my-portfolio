@@ -2,16 +2,18 @@
 	"projects": [
 		{
 			"id": "heyjom",
+			"context": { "company": "Heyjom", "period": "Jan 2026 – Present", "role": "Web Developer" },
 			"title": "Heyjom Platform",
-			"description": "White-label sports & fitness registration platform serving 800K+ active users. Architected configurable multi-tenant Next.js apps under a feature-based structure — spinning up branded campaign sites from a single shared codebase. Drove +224% YoY user growth and a 57% engagement rate.",
+			"description": "White-label sports & fitness registration platform serving 800K+ active users in 2026. Architected configurable multi-tenant Next.js apps under a feature-based structure — spinning up branded campaign sites from a single shared codebase. Worked with design, QA and backend teams on work that supported +224% YoY user growth and a 57% engagement rate.",
 			"stack": ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query"],
 			"links": { "github": null, "live": "https://heyjom.com" },
-			"image": "/images/projects/heyjom.png",
+			"image": null,
 			"featured": true,
 			"status": "live"
 		},
 		{
 			"id": "pcari",
+			"context": { "company": "RF Laiyon Interactive", "period": "Jan 2024 – Jul 2025", "role": "Web Developer" },
 			"title": "PCARI",
 			"description": "In-house product (pcari.my + admin dashboard). Built core web features with Next.js and TypeScript, focused on performance and responsiveness, working closely with UI/UX designers and backend engineers.",
 			"stack": ["Next.js", "TypeScript", "React"],
@@ -22,6 +24,7 @@
 		},
 		{
 			"id": "gov-platform",
+			"context": { "company": "RF Laiyon Interactive", "period": "Jan 2024 – Jul 2025", "role": "Web Developer" },
 			"title": "Government Web Platform",
 			"description": "Confidential government project. Led the initialization and front-end architecture of a secure web application — establishing the framework foundation and component structure, and coordinating with backend developers and stakeholders to deliver an integrated full-stack solution.",
 			"stack": ["Next.js", "TypeScript", "REST APIs"],
