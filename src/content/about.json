@@ -1,6 +1,6 @@
 {
 	"bio": [
-		"Computer Science graduate and full-stack developer based in Petaling Jaya, Malaysia, with 2+ years of hands-on experience building for the web.",
+		"Computer Science graduate based in Petaling Jaya, Malaysia, with over two years of hands-on experience in full stack web development.",
 		"Currently at Heyjom, where I build white-label, multi-tenant SaaS with Next.js, React, and TypeScript — backed by Laravel and Node.js (Express, Hono).",
 		"I care about clean architecture, thoughtful UIs, and the occasional homelab rabbit hole — self-hosting on Linux with Nginx, Cloudflare Tunnel, and Tailscale."
 	],
@@ -10,6 +10,5 @@
 		"Specialized in Big Data Analytics at UiTM 🎓",
 		"Currently poking at self-hosted AI 🤖"
 	],
-	"avatar": "/images/avatar.png",
 	"resume": "/resume.pdf"
 }

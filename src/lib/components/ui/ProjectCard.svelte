@@ -5,6 +5,7 @@
 		project: {
 			id: string;
 			title: string;
+			context?: { company: string; period: string; role: string };
 			description: string;
 			stack: string[];
 			links: { github: string | null; live: string | null };
@@ -14,6 +15,8 @@
 		};
 	} = $props();
 
+	const hasLinks = $derived(Boolean(project.links.github || project.links.live));
+
 	const statusColor: Record<string, string> = {
 		live: 'var(--green)',
 		wip: 'var(--yellow)',
@@ -22,16 +25,24 @@
 	};
 </script>
 
-<div class="project-card" class:featured={project.featured}>
+<!-- Cards with no links have nothing focusable inside; make the card itself a tab
+     stop so keyboard users can still reveal the description (via :focus-within). -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<div class="project-card" class:featured={project.featured} tabindex={hasLinks ? undefined : 0}>
 	<div class="card-image">
-		{#if project.image}
-			<img src={project.image} alt={project.title} loading="lazy" />
-		{:else}
-			<div class="image-placeholder" aria-hidden="true">
-				<span class="placeholder-prompt">~/{project.id}</span>
-				<span class="placeholder-cursor">█</span>
-			</div>
-		{/if}
+		<div class="media">
+			<!-- Screenshots: set `image` in src/content/projects.json to a path under
+			     static/ (e.g. "/images/projects/heyjom.png"). With `image: null` the
+			     terminal-style tile below is used (currently all three cards). -->
+			{#if project.image}
+				<img src={project.image} alt={project.title} loading="lazy" />
+			{:else}
+				<div class="image-placeholder" aria-hidden="true">
+					<span class="placeholder-prompt">~/{project.id}</span>
+					<span class="placeholder-cursor">█</span>
+				</div>
+			{/if}
+		</div>
 		<div class="overlay">
 			<p class="description">{project.description}</p>
 			<div class="links">
@@ -55,6 +66,9 @@
 				● {project.status}
 			</span>
 		</div>
+		{#if project.context}
+			<p class="context">{project.context.company} · {project.context.period} · {project.context.role}</p>
+		{/if}
 		<div class="stack">
 			{#each project.stack as tech}
 				<span class="tech">{tech}</span>
@@ -78,12 +92,24 @@
 		transform: translateY(-4px);
 	}
 
+	.project-card:focus-within {
+		border-color: var(--teal);
+		box-shadow: var(--glow-teal);
+	}
+
+	.project-card:focus {
+		outline: none;
+	}
+
 	.project-card.featured {
 		border-left: 3px solid var(--teal);
 	}
 
 	.card-image {
 		position: relative;
+	}
+
+	.media {
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
 		background: var(--surface0);
@@ -132,11 +158,13 @@
 		justify-content: center;
 		align-items: center;
 		padding: 1.5rem;
+		overflow-y: auto;
 		opacity: 0;
 		transition: opacity 0.3s ease;
 	}
 
-	.project-card:hover .overlay {
+	.project-card:hover .overlay,
+	.project-card:focus-within .overlay {
 		opacity: 1;
 	}
 
@@ -186,6 +214,14 @@
 		font-family: var(--font-mono);
 	}
 
+	.context {
+		margin: -0.25rem 0 0.75rem 0;
+		font-size: 0.7rem;
+		line-height: 1.5;
+		color: var(--overlay1);
+		font-family: var(--font-mono);
+	}
+
 	.stack {
 		display: flex;
 		flex-wrap: wrap;
@@ -199,5 +235,38 @@
 		color: var(--subtext0);
 		border-radius: 2px;
 		font-family: var(--font-mono);
+	}
+
+	/* Touch / no-hover devices: there is no hover to reveal the description, so show it
+	   permanently, in the flow beneath the title instead of over the image. */
+	@media (hover: none), (pointer: coarse) {
+		.project-card {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.card-image {
+			display: contents;
+		}
+
+		.card-body {
+			order: 1;
+			padding-bottom: 0.75rem;
+		}
+
+		.overlay {
+			order: 2;
+			position: static;
+			opacity: 1;
+			overflow: visible;
+			align-items: flex-start;
+			padding: 0 1.25rem 1rem;
+			background: transparent;
+		}
+
+		.description {
+			text-align: left;
+			margin-bottom: 0.75rem;
+		}
 	}
 </style>

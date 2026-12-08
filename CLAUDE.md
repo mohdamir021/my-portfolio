@@ -14,7 +14,7 @@ Build a **SvelteKit** personal portfolio website with:
 - Smooth scroll, entrance animations, and page transitions.
 - A persistent **sidebar** (desktop) / **topbar** (mobile) layout.
 - **All content stored in `src/content/*.json`** so it's trivially editable without touching components.
-- Ready-to-deploy output (SSG via `@sveltejs/adapter-static` or SSR via `adapter-node`).
+- Deployed to Netlify via `@sveltejs/adapter-netlify`.
 
 ---
 
@@ -27,7 +27,8 @@ Build a **SvelteKit** personal portfolio website with:
 | Animations | `svelte/transition`, `svelte/animate`, CSS keyframes |
 | Icons | `lucide-svelte` |
 | Fonts | `JetBrains Mono` (body/mono), `Space Mono` (headings/display) — via Google Fonts or self-hosted |
-| Adapter | `@sveltejs/adapter-static` (default) |
+| Adapter | `@sveltejs/adapter-netlify` |
+| Package manager | pnpm (`packageManager` in `package.json`) |
 | Content | Plain JSON in `src/content/` |
 
 ---
@@ -348,11 +349,11 @@ npm install lucide-svelte
 npm run dev
 ```
 
-**`svelte.config.js`** — use static adapter:
+**`svelte.config.js`** — uses the Netlify adapter:
 ```js
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-netlify';
 export default {
-  kit: { adapter: adapter({ fallback: '404.html' }) }
+  kit: { adapter: adapter({ edge: false, split: false }) }
 };
 ```
 
@@ -399,7 +400,7 @@ Then in each section component:
 - [ ] Update social links in `meta.json` and `contact.json`
 - [ ] Add real resume PDF to `static/resume.pdf` (or remove the link)
 - [ ] Set correct site URL in `svelte.config.js` if using `paths.base`
-- [ ] Run `npm run build` and test `npm run preview`
+- [ ] Run `pnpm build` and test `pnpm preview`
 - [ ] Check mobile responsiveness (sidebar → topbar transition)
 - [ ] Verify all anchor scroll links work with sidebar offset
 

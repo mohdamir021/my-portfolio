@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Message sent</title>
+		<link rel="icon" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+		<style>
+			/* Standalone landing page for the Netlify Forms action (no-JS / pre-hydration submits).
+			   Colors mirror the Catppuccin Mocha tokens in src/app.css. */
+			:root { --crust: #11111b; --mantle: #181825; --text: #cdd6f4; --overlay1: #7f849c; --teal: #94e2d5; --green: #a6e3a1; }
+			* { box-sizing: border-box; }
+			body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: var(--crust); color: var(--text); font-family: 'JetBrains Mono', monospace; }
+			.status { max-width: 480px; padding: 1.5rem; background: var(--mantle); border: 1px solid var(--green); border-radius: 4px; }
+			p { margin: 0; }
+			.prompt { color: var(--green); }
+			.subline { color: var(--overlay1); font-size: 0.8rem; margin-top: 0.5rem; }
+			a { display: inline-block; margin-top: 1.25rem; color: var(--teal); font-size: 0.85rem; text-decoration: none; }
+			a:hover, a:focus-visible { text-shadow: 0 0 8px #94e2d580, 0 0 20px #94e2d530; }
+		</style>
+	</head>
+	<body>
+		<main class="status" role="status">
+			<p><span class="prompt">&gt;</span> Message sent successfully.</p>
+			<p class="subline">Thanks for reaching out. I'll get back to you soon.</p>
+			<a href="/">cd ~/portfolio</a>
+		</main>
+	</body>
+</html>

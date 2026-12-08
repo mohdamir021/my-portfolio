@@ -9,7 +9,12 @@
 
 	let visible = $state(false);
 	let sectionEl: HTMLElement;
-	let submitted = $state(false);
+	type Status = 'idle' | 'sending' | 'success' | 'error';
+	let status = $state<Status>('idle');
+
+	// Netlify Forms posts to this static, prerendered page (static/contact-success.html).
+	// Without JS the browser navigates here; with JS we fetch() it and stay on the page.
+	const FORM_ACTION = '/contact-success';
 
 	const socialIcons: Record<string, typeof Github> = {
 		github: Github,
@@ -26,9 +31,26 @@
 		return () => observer.disconnect();
 	});
 
-	function handleSubmit(e: SubmitEvent) {
+	async function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
-		submitted = true;
+		if (status === 'sending') return;
+
+		const form = e.currentTarget as HTMLFormElement;
+		status = 'sending';
+
+		try {
+			const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+			const res = await fetch(FORM_ACTION, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body
+			});
+			if (!res.ok) throw new Error(`HTTP ${res.status}`);
+			status = 'success';
+		} catch {
+			// Keep the field values so nothing the visitor typed is lost.
+			status = 'error';
+		}
 	}
 </script>
 
@@ -38,33 +60,58 @@
 		<SectionLabel index="04" label="Contact" />
 
 		{#if data}
-			<h2 class="heading">{data.heading}</h2>
+			<h3 class="heading">{data.heading}</h3>
 			<p class="subtext">{data.subtext}</p>
 
 			<div class="contact-grid">
 				{#if data.show_form}
-					<form class="form" onsubmit={handleSubmit}>
-						{#if submitted}
-							<div class="success">
+					<form
+						class="form"
+						name="contact"
+						method="POST"
+						action={FORM_ACTION}
+						data-netlify="true"
+						data-netlify-honeypot="bot-field"
+						onsubmit={handleSubmit}
+					>
+						{#if status === 'success'}
+							<div class="status success" role="status">
 								<p><span class="prompt">&gt;</span> Message sent successfully.</p>
 								<p class="subline">Thanks for reaching out. I'll get back to you soon.</p>
 							</div>
 						{:else}
+							<input type="hidden" name="form-name" value="contact" />
+							<!-- Honeypot: hidden from people, bots fill it and Netlify drops the submission. -->
+							<p class="honeypot" aria-hidden="true">
+								<label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+							</p>
+
 							<div class="field">
 								<label for="name">$ input <span class="label-text">name</span></label>
-								<input type="text" id="name" name="name" required placeholder="Your name" />
+								<input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name" />
 							</div>
 							<div class="field">
 								<label for="email">$ input <span class="label-text">email</span></label>
-								<input type="email" id="email" name="email" required placeholder="you@example.com" />
+								<input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email" />
 							</div>
 							<div class="field">
 								<label for="message">$ input <span class="label-text">message</span></label>
 								<textarea id="message" name="message" rows="4" required placeholder="What's on your mind?"></textarea>
 							</div>
-							<button type="submit" class="submit-btn">
+
+							{#if status === 'error'}
+								<div class="status error" role="alert">
+									<p><span class="prompt">&gt;</span> Error: message could not be sent.</p>
+									<p class="subline">
+										Your text is still here. Try again, or email
+										<a href="mailto:{data.email}">{data.email}</a> directly.
+									</p>
+								</div>
+							{/if}
+
+							<button type="submit" class="submit-btn" disabled={status === 'sending'}>
 								<Send size={14} />
-								Send message
+								{status === 'sending' ? 'Sending…' : 'Send message'}
 							</button>
 						{/if}
 					</form>
@@ -200,30 +247,69 @@
 		transition: box-shadow 0.3s ease, transform 0.2s ease;
 	}
 
-	.submit-btn:hover {
+	.submit-btn:hover:not(:disabled) {
 		box-shadow: var(--glow-teal);
 		transform: translateY(-1px);
 	}
 
-	.success {
+	.submit-btn:disabled {
+		opacity: 0.6;
+		cursor: progress;
+	}
+
+	.honeypot {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	.status {
 		padding: 1.5rem;
 		background: var(--mantle);
 		border: 1px solid var(--green);
 		border-radius: var(--radius);
 	}
 
-	.success p {
+	.status p {
 		margin: 0;
 	}
 
-	.success .prompt {
+	.status .prompt {
 		color: var(--green);
 	}
 
-	.success .subline {
+	.status .subline {
 		color: var(--overlay1);
 		font-size: 0.8rem;
 		margin-top: 0.5rem;
+	}
+
+	.status.error {
+		padding: 1rem 1.25rem;
+		border-color: var(--red);
+	}
+
+	.status.error .prompt {
+		color: var(--red);
+	}
+
+	.status.error a {
+		color: var(--teal);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.status {
+			animation: status-in 0.35s ease-out;
+		}
+	}
+
+	@keyframes status-in {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
 	}
 
 	.contact-info {

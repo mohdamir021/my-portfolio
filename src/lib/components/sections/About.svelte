@@ -5,6 +5,7 @@
 	import SectionFX from '$lib/components/ui/SectionFX.svelte';
 	import TerminalBlock from '$lib/components/ui/TerminalBlock.svelte';
 	import { FileText } from 'lucide-svelte';
+	import avatar from '$lib/assets/avatar.png?w=200;280;560&enhanced';
 
 	let data = $derived($page.data.about);
 
@@ -52,11 +53,9 @@
 			</div>
 
 			<div class="avatar-col">
-				{#if data?.avatar}
-					<div class="avatar-frame">
-						<img src={data.avatar} alt="Avatar" loading="lazy" />
-					</div>
-				{/if}
+				<div class="avatar-frame">
+					<enhanced:img src={avatar} alt="Mohammad Amir" sizes="(min-width: 769px) 280px, 200px" loading="lazy" />
+				</div>
 			</div>
 		</div>
 	</div>
@@ -144,7 +143,7 @@
 		aspect-ratio: 1;
 	}
 
-	.avatar-frame img {
+	.avatar-frame :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

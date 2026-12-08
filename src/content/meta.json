@@ -1,9 +1,9 @@
 {
-	"site_title": "Amir — Full Stack Developer",
+	"site_title": "Mohammad Amir — Web Developer",
 	"name": "Amir",
-	"tagline": "Full Stack Developer",
+	"tagline": "Web Developer",
 	"socials": [
-		{ "label": "GitHub", "icon": "github", "url": "https://github.com/mohdamir210" },
+		{ "label": "GitHub", "icon": "github", "url": "https://github.com/mohdamir021" },
 		{ "label": "LinkedIn", "icon": "linkedin", "url": "https://linkedin.com/in/mohdamir210" }
 	],
 	"footer": {
